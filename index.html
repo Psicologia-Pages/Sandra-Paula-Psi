@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandra Paula Oliveira Bezerra | Psicóloga Clínica — CRP 11/21383</title>
+  <meta name="description" content="Atendimento psicológico on-line e presencial em Fortaleza-CE com Sandra Paula Oliveira Bezerra (CRP 11/21383). Terapia Cognitiva Comportamental e Contextuais." />
+
+  <!-- Google Fonts: Cormorant Garamond + Jost -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Calendar Appointment Scheduling CSS & JS -->
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+  <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+
+  <style>
+    :root {
+      --primary: #4B2358;        /* Roxo berinjela profundo */
+      --primary-hover: #361740;  /* Roxo escuro para hover */
+      --secondary: #8E64A8;      /* Lilás médio / lavanda */
+      --lilac-soft: #EFE6F5;     /* Lilás claro */
+      --cream-soft: #F9F2EA;     /* Creme quente */
+      --accent: #D7A85B;         /* Dourado suave */
+      --bg-page: #FCF9F6;        /* Fundo geral off-white cremoso */
+      --bg-card: #FFFFFF;
+      --text-main: #2E1D35;
+      --text-muted: #64536C;
+      --whatsapp: #257A4B;
+      --whatsapp-hover: #1D613B;
+      --danger-soft: #FDF2F4;
+      --danger-text: #8B263E;
+
+      --radius-card: 26px;
+      --radius-btn: 24px;
+      --shadow-soft: 0 12px 35px rgba(75, 35, 88, 0.07);
+      --shadow-hover: 0 18px 45px rgba(75, 35, 88, 0.14);
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* EFEITO SCROLL FOCUS */
+    .scroll-focus {
+      opacity: 0.18;
+      transform: translateY(22px) scale(0.985);
+      filter: blur(1px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s ease;
+      will-change: opacity, transform;
+    }
+
+    .scroll-focus.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(80px);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 540px; height: 540px;
+      background: radial-gradient(circle, rgba(142, 100, 168, 0.18) 0%, rgba(142, 100, 168, 0) 70%);
+      top: -110px; right: -120px;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(215, 168, 91, 0.16) 0%, rgba(75, 35, 88, 0.06) 55%, rgba(215, 168, 91, 0) 75%);
+      bottom: 5%; left: -140px;
+    }
+
+    /* DECORAÇÕES BOTÂNICAS SUTIS EM TRAÇO DOURADO */
+    .corner-botanical {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      color: var(--accent);
+    }
+
+    .corner-botanical.top-right {
+      top: 14px;
+      right: 16px;
+      width: 72px;
+      height: 72px;
+    }
+
+    .corner-botanical.bottom-left {
+      bottom: 10px;
+      left: 14px;
+      width: 78px;
+      height: 78px;
+    }
+
+    .corner-botanical.card-corner {
+      bottom: 10px;
+      right: 12px;
+      width: 54px;
+      height: 54px;
+      opacity: 0.18;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--primary);
+      line-height: 1.18;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Oculta apenas o botão padrão injetado pelo script do Google, mantendo o pop-up 100% opaco */
+    .gcal-hidden-mount > button {
+      position: fixed !important;
+      left: -9999px !important;
+      top: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    /* Garante que o modal e o iframe da agenda abram completamente opacos */
+    .gcal-hidden-mount iframe,
+    iframe[src*="calendar.google.com"] {
+      opacity: 1 !important;
+      background-color: #FFFFFF !important;
+      z-index: 99999 !important;
+    }
+
+    /* BARRA DE NAVEGAÇÃO */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(252, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(75, 35, 88, 0.09);
+      padding: 14px 0;
+    }
+
+    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+    .brand { display: flex; align-items: center; text-decoration: none; color: var(--primary); min-width: 0; }
+
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem; font-weight: 700; color: var(--primary); line-height: 1.12;
+    }
+    .brand-crp { font-size: 0.76rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--secondary); margin-top: 2px; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
+    .nav-links a.link-item { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 0.95rem; transition: var(--transition); }
+    .nav-links a.link-item:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: var(--radius-btn);
+      font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.96rem;
+      text-decoration: none; cursor: pointer; border: none; transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary) !important; color: #FFFFFF !important; opacity: 1 !important;
+      box-shadow: 0 8px 20px rgba(75, 35, 88, 0.24);
+    }
+
+    .btn-primary:hover { background-color: var(--primary-hover) !important; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(75, 35, 88, 0.32); }
+
+    .btn-outline { background-color: var(--bg-card); color: var(--primary); border: 1.5px solid rgba(75, 35, 88, 0.25); }
+    .btn-outline:hover { border-color: var(--primary); background-color: var(--lilac-soft); transform: translateY(-2px); }
+
+    /* HERO LIMPO */
+    .hero { padding: 64px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 54px; }
+
+    .hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.65rem); font-weight: 700; margin-bottom: 34px; color: var(--primary); }
+    .hero h1 span { color: var(--secondary); font-style: italic; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .hero-photo-wrapper { position: relative; display: flex; justify-content: center; }
+
+    .photo-arch-backdrop {
+      position: absolute; width: 100%; max-width: 390px; height: 100%;
+      border-radius: 195px 195px 28px 28px; border: 2px solid var(--accent);
+      transform: translate(14px, 14px); z-index: 0; pointer-events: none; transition: var(--transition);
+    }
+
+    .photo-arch {
+      position: relative; width: 100%; max-width: 390px; aspect-ratio: 4 / 4.7;
+      border-radius: 195px 195px 24px 24px; overflow: hidden;
+      background-color: var(--cream-soft); box-shadow: 0 20px 45px rgba(75, 35, 88, 0.16);
+      z-index: 1; transition: var(--transition);
+    }
+
+    .photo-arch img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .hero-photo-wrapper:hover .photo-arch { transform: translateY(-6px); box-shadow: 0 26px 55px rgba(75, 35, 88, 0.22); }
+    .hero-photo-wrapper:hover .photo-arch img { transform: scale(1.03); }
+    .hero-photo-wrapper:hover .photo-arch-backdrop { transform: translate(18px, 10px); }
+
+    /* FAIXA DE FRASE DE IMPACTO */
+    .quote-banner {
+      position: relative;
+      max-width: 860px; margin: 0 auto 36px;
+      background: linear-gradient(135deg, var(--cream-soft) 0%, var(--lilac-soft) 100%);
+      border-radius: 40px; padding: 26px 36px; text-align: center;
+      border: 1.5px solid rgba(142, 100, 168, 0.3);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .quote-banner p {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-style: italic; font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quote-divider {
+      position: relative;
+      z-index: 1;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 8px; color: var(--accent); font-size: 0.95rem;
+    }
+
+    .quote-divider::before, .quote-divider::after {
+      content: ""; width: 48px; height: 1.5px; background-color: var(--accent); opacity: 0.7;
+    }
+
+    /* SEÇÕES */
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 48px; }
+    .section-tag { display: inline-block; color: var(--secondary); font-size: 0.84rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px; }
+    .section-header h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); margin-bottom: 14px; }
+    .section-header p { color: var(--text-muted); font-size: 1.04rem; }
+
+    /* PASSO A PASSO DO AGENDAMENTO */
+    .services-section { padding: 54px 0 76px; }
+    .cards-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+
+    .service-card {
+      position: relative;
+      background-color: var(--bg-card); border-radius: var(--radius-card); padding: 34px 30px;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(75, 35, 88, 0.08);
+      transition: var(--transition); display: flex; align-items: flex-start; gap: 20px;
+      overflow: hidden;
+    }
+
+    .service-card > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card:nth-child(odd) { background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FC 100%); }
+    .service-card:nth-child(even) { background: linear-gradient(180deg, #FFFFFF 0%, #FDF9F4 100%); }
+
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(215, 168, 91, 0.55); }
+
+    .service-icon {
+      width: 58px; height: 58px; border-radius: 50%;
+      background-color: var(--lilac-soft); color: var(--primary);
+      border: 1.5px solid rgba(142, 100, 168, 0.3);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .service-card h3 {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    /* SEÇÃO DE ABORDAGEM INTERATIVA */
+    .approach-section { padding: 30px 0 76px; }
+
+    .approach-wrapper {
+      background: linear-gradient(135deg, var(--primary) 0%, #5D2F6E 100%);
+      border-radius: 30px; padding: 54px 48px; color: #FFFFFF;
+      box-shadow: 0 20px 45px rgba(75, 35, 88, 0.2);
+      position: relative; overflow: hidden;
+    }
+
+    .approach-wrapper > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .approach-header-main {
+      margin-bottom: 40px;
+    }
+
+    .approach-header-main h2 {
+      color: #FFFFFF;
+      font-size: clamp(2.1rem, 3.3vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+
+    .approach-header-main p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.02rem;
+    }
+
+    .approach-interactive-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .approach-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .approach-tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: left;
+      font-family: 'Jost', sans-serif;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .approach-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      transform: translateX(4px);
+    }
+
+    .approach-tab-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transform: translateX(6px);
+    }
+
+    .approach-tab-btn.active::after {
+      content: "✦";
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .approach-display-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 40px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .approach-pane {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .approach-pane.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .approach-pane h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      color: var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .approach-pane h4 {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      opacity: 0.95;
+    }
+
+    .approach-pane p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.04rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+
+    .pillar-item {
+      background-color: var(--cream-soft); color: var(--primary);
+      border-radius: 18px; padding: 16px 14px; text-align: center;
+      font-weight: 600; font-size: 0.92rem;
+      border: 1px solid rgba(215, 168, 91, 0.45);
+    }
+
+    /* SOBRE */
+    .about-section { padding: 30px 0 76px; }
+
+    .bio-card {
+      position: relative;
+      background-color: var(--bg-card); border-radius: var(--radius-card); padding: 42px;
+      box-shadow: var(--shadow-soft); border: 1px solid rgba(75, 35, 88, 0.08);
+      display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; margin-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .bio-card > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bio-photo-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      border: 2px solid rgba(215, 168, 91, 0.65);
+      box-shadow: 0 14px 32px rgba(75, 35, 88, 0.14);
+      background-color: var(--cream-soft);
+    }
+
+    .bio-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .bio-content h2 {
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .bio-content p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      margin-bottom: 12px;
+    }
+
+    .bio-content p:last-child { margin-bottom: 0; }
+
+    /* O ATENDIMENTO E COMO É A SESSÃO ON-LINE */
+    .editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+
+    .editorial-box {
+      position: relative;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(75, 35, 88, 0.07);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .editorial-box > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .editorial-box h3 {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.2px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid rgba(215, 168, 91, 0.5);
+    }
+
+    .info-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .info-tile {
+      background-color: #FAF6FC;
+      border: 1px solid rgba(75, 35, 88, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+    }
+
+    .editorial-box:nth-child(even) .info-tile {
+      background-color: #FDF9F4;
+      border-color: rgba(215, 168, 91, 0.25);
+    }
+
+    .info-tile strong {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .info-tile span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    /* O QUE EVITAR NA SESSÃO ON-LINE */
+    .guidelines-avoid-box {
+      position: relative;
+      background-color: var(--danger-soft);
+      border: 1px solid rgba(139, 38, 62, 0.18);
+      border-radius: var(--radius-card);
+      padding: 32px 36px;
+      overflow: hidden;
+    }
+
+    .guidelines-avoid-box > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .guidelines-avoid-box h3 {
+      font-family: 'Jost', sans-serif;
+      font-weight: 700;
+      color: var(--danger-text);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .guidelines-avoid-box > p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .avoid-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+
+    .avoid-item {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(139, 38, 62, 0.12);
+    }
+
+    .avoid-item strong {
+      display: block;
+      color: var(--danger-text);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .avoid-item span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: block;
+    }
+
+    /* SEÇÃO DE VALORES (SUBSTITUINDO O CHATBOT) */
+    .pricing-section { padding: 20px 0 90px; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 40px 34px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid rgba(75, 35, 88, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FC 100%);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pricing-card > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      margin: 0 auto 16px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background-color: var(--lilac-soft);
+      color: var(--primary);
+    }
+
+    .pricing-card.featured .pricing-badge {
+      background-color: var(--cream-soft);
+      border: 1px solid rgba(215, 168, 91, 0.6);
+      color: var(--primary);
+    }
+
+    .pricing-card h3 {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .pricing-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .pricing-amount span.currency {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .pricing-period {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .pricing-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .pricing-note {
+      text-align: center;
+      max-width: 680px;
+      margin: 28px auto 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* RODAPÉ */
+    footer { position: relative; background-color: var(--primary); color: #FFFFFF; padding: 64px 0 36px; overflow: hidden; }
+
+    .footer-cta-box {
+      position: relative;
+      background: linear-gradient(135deg, var(--cream-soft) 0%, var(--lilac-soft) 100%);
+      color: var(--text-main);
+      border-radius: var(--radius-card); padding: 44px 36px; text-align: center;
+      border: 2px solid var(--accent); margin-bottom: 48px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .footer-cta-box > *:not(.corner-botanical) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-cta-box h2 { font-size: 2.25rem; margin-bottom: 12px; color: var(--primary); }
+    .footer-cta-box p { color: var(--text-muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.04rem; }
+    .footer-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .btn-whatsapp { background-color: var(--whatsapp); color: #FFFFFF; box-shadow: 0 8px 20px rgba(37, 122, 75, 0.25); }
+    .btn-whatsapp:hover { background-color: var(--whatsapp-hover); transform: translateY(-2px); }
+
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 20px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.92rem; color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-social-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .instagram-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: var(--transition);
+    }
+
+    .instagram-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-ethics { font-size: 0.84rem; max-width: 580px; color: rgba(255, 255, 255, 0.82); }
+
+    /* ADAPTAÇÃO RESPONSIVA COMPLETA PARA CELULAR E TABLET */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-actions { justify-content: center; }
+      .cards-grid-4, .approach-interactive-grid, .editorial-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .pillars-grid, .avoid-grid { grid-template-columns: repeat(2, 1fr); }
+      .bio-card { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 32px 24px; }
+      .bio-photo-frame { max-width: 280px; width: 100%; }
+      .approach-nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .approach-tab-btn { white-space: nowrap; flex: 1; min-width: 140px; justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      header { padding: 10px 0; }
+      .brand-name { font-size: 1.08rem; }
+      .brand-crp { font-size: 0.68rem; letter-spacing: 0.6px; }
+      .nav-links a.link-item { display: none; }
+      .nav-links .btn { padding: 9px 15px; font-size: 0.84rem; }
+
+      .hero { padding: 36px 0 54px; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; }
+
+      .photo-arch, .photo-arch-backdrop { max-width: 290px; }
+      .quote-banner { padding: 22px 20px; border-radius: 28px; }
+
+      .services-section, .approach-section, .about-section, .pricing-section { padding: 36px 0 54px; }
+      .service-card { flex-direction: column; padding: 26px 22px; }
+      .approach-wrapper { padding: 32px 20px; border-radius: 24px; }
+      .pillars-grid, .avoid-grid { grid-template-columns: 1fr; }
+      .info-tiles { grid-template-columns: 1fr; }
+      .editorial-box, .guidelines-avoid-box, .pricing-card { padding: 24px 20px; }
+
+      .corner-botanical.top-right, .corner-botanical.bottom-left { width: 54px; height: 54px; opacity: 0.16; }
+
+      .footer-cta-box { padding: 30px 20px; }
+      .footer-cta-box h2 { font-size: 1.85rem; }
+      .footer-buttons { flex-direction: column; }
+      .footer-buttons .btn { width: 100%; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-social-box { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb orb-1" id="orb1"></div>
+  <div class="bg-orb orb-2" id="orb2"></div>
+
+  <!-- PONTO DE MONTAGEM OCULTO DO BOTÃO OFICIAL DO GOOGLE CALENDAR POP-UP -->
+  <div class="gcal-hidden-mount" id="gcalMount">
+    <script>
+      (function() {
+        var target = document.currentScript;
+        window.addEventListener('load', function() {
+          if (window.calendar && calendar.schedulingButton) {
+            calendar.schedulingButton.load({
+              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0tRZHoE7Fj4nDPhz9QMocIYV4K55qmZQp6lMwOUoKGfdPO_HTvKfDllBnf-BvtaqhwJVc-X4-2?gv=true',
+              color: '#5d2e86',
+              label: 'Agendar um compromisso',
+              target,
+            });
+          }
+        });
+      })();
+    </script>
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <div class="brand-text">
+          <span class="brand-name">Sandra Paula Oliveira Bezerra</span>
+          <span class="brand-crp">Psicóloga Clínica • CRP 11/21383</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#como-agendar" class="link-item">Como agendar</a>
+        <a href="#abordagem" class="link-item">Abordagem</a>
+        <a href="#sobre" class="link-item">Sobre mim</a>
+        <a href="#valores" class="link-item">Valores</a>
+        <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Menu Topo">
+          Agendar Consulta
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO LIMPO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content scroll-focus is-active">
+          <h1>Um espaço seguro para <span>cuidar de você</span> e construir mudanças significativas.</h1>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Banner Principal">
+              Agendar minha consulta
+            </button>
+            <a href="#valores" class="btn btn-outline">
+              Ver valores das sessões
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrapper scroll-focus is-active">
+          <div class="photo-arch-backdrop"></div>
+          <div class="photo-arch">
+            <img 
+              src="foto1.jpg" 
+              data-base="foto1"
+              onerror="fallbackImg(this)"
+              alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra - CRP 11/21383"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRASE DE IMPACTO -->
+    <div class="container">
+      <div class="quote-banner scroll-focus">
+        <svg class="corner-botanical top-right" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M68 12C52 24 38 40 24 62" />
+          <path d="M52 24C44 16 32 16 26 24C34 28 44 28 52 24Z" />
+          <path d="M40 38C30 34 20 38 16 48C26 48 34 44 40 38Z" />
+          <path d="M58 34C64 26 64 16 56 12C52 20 52 28 58 34Z" />
+        </svg>
+        <p>“Cuidar da mente é cultivar uma vida com mais sentido.”</p>
+        <div class="quote-divider">♥</div>
+      </div>
+    </div>
+
+    <!-- PASSO A PASSO DE COMO AGENDAR -->
+    <section class="services-section" id="como-agendar">
+      <div class="container">
+        <div class="section-header scroll-focus">
+          <span class="section-tag">Agendamento Simples</span>
+          <h2>Passo a passo para agendar sua consulta</h2>
+          <p>Veja como é rápido e prático reservar o seu horário para o atendimento psicológico.</p>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="service-card scroll-focus">
+            <div class="service-icon">1</div>
+            <div>
+              <h3>Escolha o dia e horário</h3>
+              <p>Clique no botão <strong>Agendar Consulta</strong> para abrir a agenda on-line e selecione a data e o horário mais adequados para você.</p>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+              <path d="M26 34C18 32 12 36 10 44C18 44 24 40 26 34Z" />
+            </svg>
+          </article>
+
+          <article class="service-card scroll-focus">
+            <div class="service-icon">2</div>
+            <div>
+              <h3>Preencha seus dados</h3>
+              <p>Informe seu nome completo, e-mail e número de WhatsApp na agenda para que eu possa enviar as orientações e o link da sessão.</p>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+              <path d="M26 34C18 32 12 36 10 44C18 44 24 40 26 34Z" />
+            </svg>
+          </article>
+
+          <article class="service-card scroll-focus">
+            <div class="service-icon">3</div>
+            <div>
+              <h3>Confirme via Pix</h3>
+              <p>Para garantir a reserva do horário escolhido, realize o pagamento no ato do agendamento pela chave Pix <strong>(85) 99172-1429</strong>.</p>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+              <path d="M26 34C18 32 12 36 10 44C18 44 24 40 26 34Z" />
+            </svg>
+          </article>
+
+          <article class="service-card scroll-focus">
+            <div class="service-icon">4</div>
+            <div>
+              <h3>Envie o comprovante e acesse</h3>
+              <p>Envie o comprovante pelo WhatsApp <strong>(85) 99172-1429</strong>. No dia e horário marcados, é só acessar o link enviado e iniciar sua sessão.</p>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+              <path d="M26 34C18 32 12 36 10 44C18 44 24 40 26 34Z" />
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE ABORDAGEM TERAPÊUTICA INTERATIVA -->
+    <section class="approach-section" id="abordagem">
+      <div class="container">
+        <div class="approach-wrapper scroll-focus">
+          <svg class="corner-botanical top-right" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M76 14C58 28 40 46 24 72" />
+            <path d="M56 28C46 18 32 18 24 28C34 32 46 32 56 28Z" />
+            <path d="M42 44C30 38 18 44 14 56C24 56 34 52 42 44Z" />
+            <path d="M64 40C72 30 72 18 62 12C58 22 58 32 64 40Z" />
+          </svg>
+          <svg class="corner-botanical bottom-left" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 76C32 62 50 44 66 18" />
+            <path d="M34 62C44 72 58 72 66 62C56 58 44 58 34 62Z" />
+            <path d="M48 46C60 52 72 46 76 34C66 34 56 38 48 46Z" />
+          </svg>
+
+          <div class="approach-header-main">
+            <h2>Abordagem Terapêutica</h2>
+            <p>Terapias Cognitiva Comportamental e Contextuais (TCC-C) baseadas em evidências científicas.</p>
+          </div>
+
+          <div class="approach-interactive-grid">
+            <div class="approach-nav-list">
+              <button type="button" class="approach-tab-btn active" onclick="switchApproach('act', this)">
+                ACT
+              </button>
+              <button type="button" class="approach-tab-btn" onclick="switchApproach('tcc', this)">
+                TCC
+              </button>
+              <button type="button" class="approach-tab-btn" onclick="switchApproach('te', this)">
+                TE
+              </button>
+            </div>
+
+            <div class="approach-display-card">
+              <div id="pane-act" class="approach-pane active">
+                <h3>ACT</h3>
+                <h4>Terapia de Aceitação e Compromisso</h4>
+                <p>
+                  Auxilia no desenvolvimento da flexibilidade psicológica, permitindo que você lide com pensamentos difíceis e emoções desafiadoras sem se deixar paralisar por eles, agindo em direção aos seus valores mais profundos.
+                </p>
+              </div>
+
+              <div id="pane-tcc" class="approach-pane">
+                <h3>TCC</h3>
+                <h4>Terapia Cognitiva Comportamental</h4>
+                <p>
+                  Ajuda a identificar e reestruturar padrões de pensamento e comportamento que mantêm o sofrimento, promovendo estratégias práticas e baseadas em evidências para o dia a dia.
+                </p>
+              </div>
+
+              <div id="pane-te" class="approach-pane">
+                <h3>TE</h3>
+                <h4>Terapia dos Esquemas</h4>
+                <p>
+                  Investiga padrões emocionais e cognitivos profundos desenvolvidos ao longo da história de vida, fortalecendo recursos internos para lidar com necessidades emocionais e transformar ciclos repetitivos.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-item">✦ Evidências Científicas</div>
+            <div class="pillar-item">✦ Flexibilidade Psicológica</div>
+            <div class="pillar-item">✦ Esquemas e Valores</div>
+            <div class="pillar-item">✦ Mudanças Significativas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE + O ATENDIMENTO E COMO É A SESSÃO ON-LINE -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <div class="bio-card scroll-focus">
+          <svg class="corner-botanical top-right" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M68 12C52 24 38 40 24 62" />
+            <path d="M52 24C44 16 32 16 26 24C34 28 44 28 52 24Z" />
+            <path d="M40 38C30 34 20 38 16 48C26 48 34 44 40 38Z" />
+          </svg>
+
+          <div class="bio-photo-frame">
+            <img 
+              src="foto3.jpg" 
+              data-base="foto3"
+              onerror="fallbackImg(this)"
+              alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra no consultório"
+            />
+          </div>
+
+          <div class="bio-content">
+            <span class="section-tag">Quem sou eu</span>
+            <h2>Olá, sou Sandra Paula</h2>
+            <p>
+              Proporciono um ambiente tranquilo e acolhedor durante as nossas sessões, criando um espaço seguro onde você se sinta à vontade para se expressar sem qualquer julgamento.
+            </p>
+            <p>
+              Realizo atendimentos <strong>On-line</strong> e <strong>Presencial em Fortaleza-CE</strong>, sempre pautados na ética, no sigilo profissional e na ciência psicológica — porque pequenas escolhas diárias constroem grandes transformações.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="editorial-box scroll-focus">
+            <h3>O Atendimento</h3>
+            <div class="info-tiles">
+              <div class="info-tile">
+                <strong>Duração</strong>
+                <span>50 minutos (entrevista inicial e sessões).</span>
+              </div>
+              <div class="info-tile">
+                <strong>Modalidades</strong>
+                <span>On-line e Presencial em Fortaleza-CE.</span>
+              </div>
+              <div class="info-tile">
+                <strong>Pagamento</strong>
+                <span>No ato do agendamento via Pix.</span>
+              </div>
+              <div class="info-tile">
+                <strong>Chave Pix</strong>
+                <span>(85) 99172-1429 — recibo disponível.</span>
+              </div>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+            </svg>
+          </div>
+
+          <div class="editorial-box scroll-focus">
+            <h3>Como é a Sessão On-line?</h3>
+            <div class="info-tiles">
+              <div class="info-tile">
+                <strong>Ambiente</strong>
+                <span>Local silencioso, privado e sem interrupções.</span>
+              </div>
+              <div class="info-tile">
+                <strong>Equipamento</strong>
+                <span>Câmera, boa internet e fones de ouvido.</span>
+              </div>
+              <div class="info-tile">
+                <strong>Pontualidade</strong>
+                <span>Acesso no horário marcado e foco na sessão.</span>
+              </div>
+              <div class="info-tile">
+                <strong>Sigilo</strong>
+                <span>Mesma ética e privacidade do presencial.</span>
+              </div>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- O QUE NÃO PODE TER NA SESSÃO ON-LINE -->
+        <div class="guidelines-avoid-box scroll-focus">
+          <h3>O que evitar na sessão on-line</h3>
+          <p>Para preservar a qualidade do espaço terapêutico, a ética e a sua segurança, evite as seguintes situações:</p>
+          <div class="avoid-grid">
+            <div class="avoid-item">
+              <strong>Interrupções e Terceiros</strong>
+              <span>Não participe da sessão em locais com trânsito de pessoas ou presença de terceiros no mesmo ambiente.</span>
+            </div>
+            <div class="avoid-item">
+              <strong>Multitarefas</strong>
+              <span>Não realize outras atividades durante o atendimento, como dirigir, usar outras abas, responder mensagens ou fazer refeições pesadas.</span>
+            </div>
+            <div class="avoid-item">
+              <strong>Ambientes Inadequados</strong>
+              <span>Evite espaços públicos, abertos ou barulhentos que possam vazar informações ou prejudicar sua concentração.</span>
+            </div>
+            <div class="avoid-item">
+              <strong>Gravações</strong>
+              <span>É terminantemente proibido gravar (em áudio ou vídeo) ou tirar capturas de tela da sessão sem consentimento prévio e expresso.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALORES DAS SESSÕES (NO LUGAR DO CHATBOT) -->
+    <section class="pricing-section" id="valores">
+      <div class="container">
+        <div class="section-header scroll-focus">
+          <span class="section-tag">Investimento</span>
+          <h2>Valores das Sessões</h2>
+          <p>Transparência e acessibilidade para você iniciar e dar continuidade ao seu cuidado emocional.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card featured scroll-focus">
+            <div>
+              <span class="pricing-badge">Primeiro Encontro</span>
+              <h3>1ª Sessão</h3>
+              <div class="pricing-amount">
+                <span class="currency">R$</span>30
+              </div>
+              <div class="pricing-period">Sessão de 50 minutos</div>
+              <p class="pricing-desc">
+                Entrevista inicial para acolher sua demanda, compreender sua história e alinhar como funcionará o processo terapêutico.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary open-gcal-popup track-action" style="width: 100%;" data-action="Agendar 1ª Sessão (R$ 30)">
+                Agendar 1ª Sessão
+              </button>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+            </svg>
+          </article>
+
+          <article class="pricing-card scroll-focus">
+            <div>
+              <span class="pricing-badge">Acompanhamento</span>
+              <h3>A partir da 2ª Sessão</h3>
+              <div class="pricing-amount">
+                <span class="currency">R$</span>60
+              </div>
+              <div class="pricing-period">Por sessão • 50 minutos</div>
+              <p class="pricing-desc">
+                Sessões de continuidade para aprofundar o autoconhecimento, trabalhar estratégias terapêuticas e construir mudanças consistentes.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline open-gcal-popup track-action" style="width: 100%;" data-action="Agendar Sessão Continuidade (R$ 60)">
+                Agendar Horário
+              </button>
+            </div>
+            <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M48 12C36 22 24 34 14 48" />
+              <path d="M36 22C30 16 20 16 16 24C22 26 30 26 36 22Z" />
+            </svg>
+          </article>
+        </div>
+
+        <p class="pricing-note scroll-focus">
+          O pagamento é realizado no ato do agendamento via <strong>Pix: (85) 99172-1429</strong> (Sandra Paula Oliveira Bezerra). Emito recibo mediante solicitação.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-cta-box scroll-focus">
+        <svg class="corner-botanical top-right" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M68 12C52 24 38 40 24 62" />
+          <path d="M52 24C44 16 32 16 26 24C34 28 44 28 52 24Z" />
+          <path d="M40 38C30 34 20 38 16 48C26 48 34 44 40 38Z" />
+        </svg>
+        <h2>Estou aqui para ajudar — Agende a sua consulta</h2>
+        <p>Cuidar da sua saúde mental é um passo importante para uma vida com mais qualidade, equilíbrio e sentido. Será um prazer caminhar ao seu lado!</p>
+        <div class="footer-buttons">
+          <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Rodapé">
+            Agendar na Agenda On-line
+          </button>
+          <a href="https://wa.me/5585991721429?text=Ol%C3%A1%2C%20Psic%C3%B3loga%20Sandra%20Paula!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp track-action" data-action="WhatsApp - Rodapé">
+            Agendar pelo WhatsApp: (85) 99172-1429
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <strong>Sandra Paula Oliveira Bezerra</strong> • Psicóloga Clínica — CRP 11/21383<br>
+          <span>Atendimentos On-line e Presencial (Fortaleza-CE)</span>
+        </div>
+
+        <div class="footer-social-box">
+          <a href="https://www.instagram.com/desenvolverapsi/" target="_blank" rel="noopener noreferrer" class="instagram-btn track-action" data-action="Instagram - Rodapé" aria-label="Visitar Instagram @desenvolverapsi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@desenvolverapsi</span>
+          </a>
+        </div>
+
+        <div class="footer-ethics">
+          <strong>Atenção:</strong> Este site não realiza atendimento de urgência ou emergência psiquiátrica. Em caso de crise aguda ou sofrimento intenso, ligue gratuitamente para o <strong>CVV (188)</strong> ou procure o serviço de saúde mais próximo.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // SCRIPT PARA TROCA SUAVE DAS ABORDAGENS (INTERATIVO)
+    function switchApproach(id, btnElement) {
+      document.querySelectorAll('.approach-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+      document.querySelectorAll('.approach-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetPane = document.getElementById('pane-' + id);
+      if (targetPane) {
+        targetPane.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+    }
+
+    function fallbackImg(img) {
+      const base = img.getAttribute('data-base');
+      const exts = ['.jpeg', '.jpg.jpeg', '.png', '.webp'];
+      let step = parseInt(img.getAttribute('data-step') || '0', 10);
+      if (step < exts.length) {
+        img.setAttribute('data-step', step + 1);
+        img.src = base + exts[step];
+      } else {
+        img.onerror = null;
+      }
+    }
+
+    const GOOGLE_SHEETS_URL = "COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT";
+    const GCAL_SCHEDULE_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0tRZHoE7Fj4nDPhz9QMocIYV4K55qmZQp6lMwOUoKGfdPO_HTvKfDllBnf-BvtaqhwJVc-X4-2?gv=true";
+
+    function openGoogleCalendarPopup() {
+      const gcalBtn = document.querySelector('#gcalMount button');
+      if (gcalBtn) {
+        gcalBtn.click();
+      } else {
+        window.open(GCAL_SCHEDULE_URL, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    document.querySelectorAll('.open-gcal-popup').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openGoogleCalendarPopup();
+      });
+    });
+
+    const focusElements = document.querySelectorAll('.scroll-focus');
+
+    function updateScrollFocus() {
+      const viewportHeight = window.innerHeight;
+      const topThreshold = viewportHeight * 0.08;
+      const bottomThreshold = viewportHeight * 0.90;
+
+      focusElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const isVisibleInCenter = rect.bottom > topThreshold && rect.top < bottomThreshold;
+
+        if (isVisibleInCenter) {
+          el.classList.add('is-active');
+        } else {
+          el.classList.remove('is-active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollFocus, { passive: true });
+    window.addEventListener('resize', updateScrollFocus, { passive: true });
+    window.addEventListener('load', updateScrollFocus);
+    updateScrollFocus();
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const orb1 = document.getElementById('orb1');
+      const orb2 = document.getElementById('orb2');
+      if (orb1) orb1.style.transform = `translateY(${scrollY * 0.14}px)`;
+      if (orb2) orb2.style.transform = `translateY(-${scrollY * 0.11}px)`;
+    }, { passive: true });
+
+    function getSilentOrigin() {
+      const params = new URLSearchParams(window.location.search);
+      const paramOrigin = params.get('origem') || params.get('utm_source') || params.get('canal');
+      if (paramOrigin) {
+        sessionStorage.setItem('sp_lead_origin', paramOrigin);
+        return paramOrigin;
+      }
+
+      const saved = sessionStorage.getItem('sp_lead_origin');
+      if (saved) return saved;
+
+      const ref = (document.referrer || "").toLowerCase();
+      let detected = "Acesso Direto / Link";
+      if (ref.includes("instagram.com")) detected = "Instagram (@desenvolverapsi)";
+      else if (ref.includes("facebook.com")) detected = "Facebook (Orgânico)";
+      else if (ref.includes("psymeet")) detected = "PsyMeet";
+      else if (ref.includes("google.")) detected = "Google Busca";
+      else if (ref.includes("tiktok.com")) detected = "TikTok";
+      else if (ref.includes("linkedin.com")) detected = "LinkedIn";
+      else if (ref) detected = `Site externo (${new URL(ref).hostname})`;
+
+      sessionStorage.setItem('sp_lead_origin', detected);
+      return detected;
+    }
+
+    const silentOrigin = getSilentOrigin();
+
+    function logLeadToSheet(actionName, modalityName = "Não especificada") {
+      if (!GOOGLE_SHEETS_URL || GOOGLE_SHEETS_URL.includes("COLE_AQUI")) return;
+
+      const payload = JSON.stringify({
+        origem: silentOrigin,
+        acao: actionName,
+        modalidade: modalityName
+      });
+
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(GOOGLE_SHEETS_URL, payload);
+      } else {
+        fetch(GOOGLE_SHEETS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: payload
+        }).catch(() => {});
+      }
+    }
+
+    document.querySelectorAll('.track-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-action') || 'Clique no botão';
+        logLeadToSheet(action);
+      });
+    });
+  </script>
+</body>
+</html>
+```[cite: 1]
