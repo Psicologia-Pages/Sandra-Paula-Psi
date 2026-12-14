@@ -860,7 +860,7 @@
           <div class="photo-arch">
             <img 
               src="foto1.jpg" 
-              data-base="foto1"
+              data-candidates="foto1.jpeg,foto1.jpg.jpg,foto1.png,foto1.webp,Foto1.jpg,Foto1.jpeg,foto-perfil.jpg,foto-perfil.jpg.jpg,foto-perfil.jpeg,foto-perfil.png"
               onerror="fallbackImg(this)"
               alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra - CRP 11/21383"
             />
@@ -1032,7 +1032,7 @@
           <div class="bio-photo-frame">
             <img 
               src="foto3.jpg" 
-              data-base="foto3"
+              data-candidates="foto3.jpeg,foto3.jpg.jpg,foto3.png,foto3.webp,Foto3.jpg,Foto3.jpeg,foto2.jpg,foto2.jpeg,foto2.png,foto1.jpg"
               onerror="fallbackImg(this)"
               alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra"
             />
@@ -1258,13 +1258,15 @@
       }
     }
 
+    // FALLBACK AUTOMÁTICO PARA ENCONTRAR AS FOTOS NA PASTA (TESTA EXTENSÕES E NOMES)
     function fallbackImg(img) {
-      const base = img.getAttribute('data-base');
-      const exts = ['.jpeg', '.jpg.jpeg', '.png', '.webp'];
+      const listStr = img.getAttribute('data-candidates') || '';
+      const candidates = listStr.split(',').map(s => s.trim()).filter(Boolean);
       let step = parseInt(img.getAttribute('data-step') || '0', 10);
-      if (step < exts.length) {
+
+      if (step < candidates.length) {
         img.setAttribute('data-step', step + 1);
-        img.src = base + exts[step];
+        img.src = candidates[step];
       } else {
         img.onerror = null;
       }
