@@ -4,16 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sandra Paula Oliveira Bezerra | Psicóloga Clínica — CRP 11/21383</title>
-  <meta name="description" content="Atendimento psicológico on-line e presencial em Fortaleza-CE com Sandra Paula Oliveira Bezerra (CRP 11/21383). Terapia Cognitiva Comportamental e Contextuais." />
+  <meta name="description" content="Atendimento psicológico on-line com Sandra Paula Oliveira Bezerra (CRP 11/21383). Terapia Cognitiva Comportamental e Contextuais." />
 
   <!-- Google Fonts: Cormorant Garamond + Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Google Calendar Appointment Scheduling CSS & JS -->
-  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-  <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
 
   <style>
     :root {
@@ -127,24 +123,6 @@
     }
 
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    /* Oculta apenas o botão padrão injetado pelo script do Google, mantendo o pop-up 100% opaco */
-    .gcal-hidden-mount > button {
-      position: fixed !important;
-      left: -9999px !important;
-      top: -9999px !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
-    }
-
-    /* Garante que o modal e o iframe da agenda abram completamente opacos */
-    .gcal-hidden-mount iframe,
-    iframe[src*="calendar.google.com"] {
-      opacity: 1 !important;
-      background-color: #FFFFFF !important;
-      z-index: 99999 !important;
-    }
 
     /* BARRA DE NAVEGAÇÃO */
     header {
@@ -618,7 +596,7 @@
       display: block;
     }
 
-    /* SEÇÃO DE VALORES (SUBSTITUINDO O CHATBOT) */
+    /* SEÇÃO DE VALORES */
     .pricing-section { padding: 20px 0 90px; }
 
     .pricing-grid {
@@ -838,25 +816,6 @@
   <div class="bg-orb orb-1" id="orb1"></div>
   <div class="bg-orb orb-2" id="orb2"></div>
 
-  <!-- PONTO DE MONTAGEM OCULTO DO BOTÃO OFICIAL DO GOOGLE CALENDAR POP-UP -->
-  <div class="gcal-hidden-mount" id="gcalMount">
-    <script>
-      (function() {
-        var target = document.currentScript;
-        window.addEventListener('load', function() {
-          if (window.calendar && calendar.schedulingButton) {
-            calendar.schedulingButton.load({
-              url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0tRZHoE7Fj4nDPhz9QMocIYV4K55qmZQp6lMwOUoKGfdPO_HTvKfDllBnf-BvtaqhwJVc-X4-2?gv=true',
-              color: '#5d2e86',
-              label: 'Agendar um compromisso',
-              target,
-            });
-          }
-        });
-      })();
-    </script>
-  </div>
-
   <!-- NAVEGAÇÃO -->
   <header>
     <div class="container nav-wrapper">
@@ -872,9 +831,9 @@
         <a href="#abordagem" class="link-item">Abordagem</a>
         <a href="#sobre" class="link-item">Sobre mim</a>
         <a href="#valores" class="link-item">Valores</a>
-        <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Menu Topo">
+        <a href="https://calendar.app.google/gmF1QsX1xDLMqbB28" target="_blank" rel="noopener noreferrer" class="btn btn-primary track-action" data-action="Agendar Link - Menu Topo">
           Agendar Consulta
-        </button>
+        </a>
       </nav>
     </div>
   </header>
@@ -887,9 +846,9 @@
           <h1>Um espaço seguro para <span>cuidar de você</span> e construir mudanças significativas.</h1>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Banner Principal">
+            <a href="https://calendar.app.google/gmF1QsX1xDLMqbB28" target="_blank" rel="noopener noreferrer" class="btn btn-primary track-action" data-action="Agendar Link - Banner Principal">
               Agendar minha consulta
-            </button>
+            </a>
             <a href="#valores" class="btn btn-outline">
               Ver valores das sessões
             </a>
@@ -1075,7 +1034,7 @@
               src="foto3.jpg" 
               data-base="foto3"
               onerror="fallbackImg(this)"
-              alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra no consultório"
+              alt="Psicóloga Clínica Sandra Paula Oliveira Bezerra"
             />
           </div>
 
@@ -1086,7 +1045,7 @@
               Proporciono um ambiente tranquilo e acolhedor durante as nossas sessões, criando um espaço seguro onde você se sinta à vontade para se expressar sem qualquer julgamento.
             </p>
             <p>
-              Realizo atendimentos <strong>On-line</strong> e <strong>Presencial em Fortaleza-CE</strong>, sempre pautados na ética, no sigilo profissional e na ciência psicológica — porque pequenas escolhas diárias constroem grandes transformações.
+              Realizo atendimentos <strong>100% On-line</strong>, sempre pautados na ética, no sigilo profissional e na ciência psicológica — porque pequenas escolhas diárias constroem grandes transformações.
             </p>
           </div>
         </div>
@@ -1100,8 +1059,8 @@
                 <span>50 minutos (entrevista inicial e sessões).</span>
               </div>
               <div class="info-tile">
-                <strong>Modalidades</strong>
-                <span>On-line e Presencial em Fortaleza-CE.</span>
+                <strong>Modalidade</strong>
+                <span>Atendimento 100% On-line.</span>
               </div>
               <div class="info-tile">
                 <strong>Pagamento</strong>
@@ -1135,7 +1094,7 @@
               </div>
               <div class="info-tile">
                 <strong>Sigilo</strong>
-                <span>Mesma ética e privacidade do presencial.</span>
+                <span>Mesma ética e privacidade do consultório.</span>
               </div>
             </div>
             <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1171,7 +1130,7 @@
       </div>
     </section>
 
-    <!-- VALORES DAS SESSÕES (NO LUGAR DO CHATBOT) -->
+    <!-- VALORES DAS SESSÕES -->
     <section class="pricing-section" id="valores">
       <div class="container">
         <div class="section-header scroll-focus">
@@ -1194,9 +1153,9 @@
               </p>
             </div>
             <div>
-              <button type="button" class="btn btn-primary open-gcal-popup track-action" style="width: 100%;" data-action="Agendar 1ª Sessão (R$ 30)">
+              <a href="https://calendar.app.google/gmF1QsX1xDLMqbB28" target="_blank" rel="noopener noreferrer" class="btn btn-primary track-action" style="width: 100%;" data-action="Agendar 1ª Sessão (R$ 30)">
                 Agendar 1ª Sessão
-              </button>
+              </a>
             </div>
             <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M48 12C36 22 24 34 14 48" />
@@ -1217,9 +1176,9 @@
               </p>
             </div>
             <div>
-              <button type="button" class="btn btn-outline open-gcal-popup track-action" style="width: 100%;" data-action="Agendar Sessão Continuidade (R$ 60)">
+              <a href="https://calendar.app.google/gmF1QsX1xDLMqbB28" target="_blank" rel="noopener noreferrer" class="btn btn-outline track-action" style="width: 100%;" data-action="Agendar Sessão Continuidade (R$ 60)">
                 Agendar Horário
-              </button>
+              </a>
             </div>
             <svg class="corner-botanical card-corner" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M48 12C36 22 24 34 14 48" />
@@ -1247,9 +1206,9 @@
         <h2>Estou aqui para ajudar — Agende a sua consulta</h2>
         <p>Cuidar da sua saúde mental é um passo importante para uma vida com mais qualidade, equilíbrio e sentido. Será um prazer caminhar ao seu lado!</p>
         <div class="footer-buttons">
-          <button type="button" class="btn btn-primary open-gcal-popup track-action" data-action="Agendar Pop-up - Rodapé">
+          <a href="https://calendar.app.google/gmF1QsX1xDLMqbB28" target="_blank" rel="noopener noreferrer" class="btn btn-primary track-action" data-action="Agendar Link - Rodapé">
             Agendar na Agenda On-line
-          </button>
+          </a>
           <a href="https://wa.me/5585991721429?text=Ol%C3%A1%2C%20Psic%C3%B3loga%20Sandra%20Paula!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp track-action" data-action="WhatsApp - Rodapé">
             Agendar pelo WhatsApp: (85) 99172-1429
           </a>
@@ -1259,7 +1218,7 @@
       <div class="footer-bottom">
         <div>
           <strong>Sandra Paula Oliveira Bezerra</strong> • Psicóloga Clínica — CRP 11/21383<br>
-          <span>Atendimentos On-line e Presencial (Fortaleza-CE)</span>
+          <span>Atendimento Psicológico 100% On-line</span>
         </div>
 
         <div class="footer-social-box">
@@ -1312,23 +1271,6 @@
     }
 
     const GOOGLE_SHEETS_URL = "COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT";
-    const GCAL_SCHEDULE_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0tRZHoE7Fj4nDPhz9QMocIYV4K55qmZQp6lMwOUoKGfdPO_HTvKfDllBnf-BvtaqhwJVc-X4-2?gv=true";
-
-    function openGoogleCalendarPopup() {
-      const gcalBtn = document.querySelector('#gcalMount button');
-      if (gcalBtn) {
-        gcalBtn.click();
-      } else {
-        window.open(GCAL_SCHEDULE_URL, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    document.querySelectorAll('.open-gcal-popup').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openGoogleCalendarPopup();
-      });
-    });
 
     const focusElements = document.querySelectorAll('.scroll-focus');
 
@@ -1418,4 +1360,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
